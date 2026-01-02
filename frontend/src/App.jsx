@@ -94,7 +94,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <Toaster position="top-right" reverseOrder={false} />
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen">
         <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
           <Routes>
             {/* Public Routes with Navbar */}

@@ -28,7 +28,7 @@ const products = [
     }
 ];
 
-const dbUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/rahti-store';
+const dbUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/poing-store';
 console.log(`Seed: Connecting to ${dbUri.includes('mongodb+srv') ? 'Atlas' : 'Local'}...`);
 
 mongoose.connect(dbUri)

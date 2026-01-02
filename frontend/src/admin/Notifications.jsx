@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
-import { ShoppingBag, AlertTriangle, Info } from 'lucide-react';
+import { ShoppingBag, AlertTriangle, Info, Bell, ShieldAlert, Package, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Notifications = () => {
@@ -27,7 +27,7 @@ const Notifications = () => {
             const orderNotifs = orders.map(order => ({
                 id: `ord-${order._id}`,
                 type: 'order',
-                text: `New Order #${order._id.slice(-6)} by ${order.customerName}`,
+                text: `New Deployment #${order._id.slice(-6)} requested by ${order.customerName}`,
                 time: new Date(order.createdAt),
                 link: import.meta.env.VITE_ADMIN_ORDERS
             }));
@@ -38,7 +38,7 @@ const Notifications = () => {
                 .map(p => ({
                     id: `stk-${p.id || p._id}`,
                     type: 'alert',
-                    text: `Low Stock Warning: ${p.name} (${p.stock} left)`,
+                    text: `Critical Supply Level: ${p.name} (${p.stock} units remaining)`,
                     time: new Date(), // For now, just show as current alert
                     link: import.meta.env.VITE_ADMIN_PRODUCTS_EDIT.replace(':id', p.id || p._id)
                 }));
@@ -53,30 +53,42 @@ const Notifications = () => {
     };
 
     const getIcon = (type) => {
-        if (type === 'order') return <ShoppingBag className="w-5 h-5 text-blue-500" />;
-        if (type === 'alert') return <AlertTriangle className="w-5 h-5 text-amber-500" />;
-        return <Info className="w-5 h-5 text-gray-500" />;
+        if (type === 'order') return <Package className="w-5 h-5 text-[var(--accent-gold)]" />;
+        if (type === 'alert') return <ShieldAlert className="w-5 h-5 text-red-500" />;
+        return <Info className="w-5 h-5 text-gray-400" />;
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 p-8">
-            <div className="max-w-4xl mx-auto">
-                <h1 className="text-3xl font-bold text-gray-900 mb-6">Notifications</h1>
+        <div className="min-h-screen bg-[var(--bg-primary)] p-4 lg:p-8 relative overflow-hidden">
+            <div className="max-w-5xl mx-auto">
+                <div className="flex items-center gap-4 mb-8 border-b border-[var(--border-color)] pb-6">
+                    <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-sm text-[var(--accent-gold)] relative">
+                        <Bell size={24} />
+                        {notifications.length > 0 && <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>}
+                    </div>
+                    <div>
+                        <h1 className="text-3xl font-black text-white uppercase tracking-tighter font-['Oswald']">Command Center Feed</h1>
+                        <p className="text-gray-500 uppercase tracking-widest text-xs mt-1">Live tactical updates and alerts</p>
+                    </div>
+                </div>
 
-                <div className="bg-white rounded-lg shadow overflow-hidden">
+                <div className="bg-[var(--bg-secondary)] rounded-sm shadow-xl border border-[var(--border-color)] overflow-hidden">
                     {notifications.length === 0 ? (
-                        <div className="p-8 text-center text-gray-500">No new notifications.</div>
+                        <div className="p-12 text-center text-gray-600 border border-dashed border-gray-800 m-8 rounded-sm">
+                            <CheckCircle className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                            <p className="font-bold uppercase tracking-widest text-sm">All Systems Nominal. No new alerts.</p>
+                        </div>
                     ) : (
-                        <div className="divide-y divide-gray-100">
+                        <div className="divide-y divide-[#333]">
                             {notifications.map((notif) => (
-                                <Link to={notif.link} key={notif.id} className="block hover:bg-gray-50 transition-colors">
-                                    <div className="p-4 flex items-start gap-4">
-                                        <div className={`mt-1 p-2 rounded-full bg-gray-50`}>
+                                <Link to={notif.link} key={notif.id} className="block hover:bg-[var(--accent-gold)]/5 transition-all group border-l-2 border-transparent hover:border-[var(--accent-gold)]">
+                                    <div className="p-6 flex items-start gap-4">
+                                        <div className={`mt-1 p-2 rounded-sm bg-black border border-[var(--border-color)] group-hover:border-[var(--accent-gold)] transition-colors`}>
                                             {getIcon(notif.type)}
                                         </div>
                                         <div className="flex-1">
-                                            <p className="font-medium text-gray-900">{notif.text}</p>
-                                            <p className="text-sm text-gray-500 mt-1">{notif.time.toLocaleString()}</p>
+                                            <p className="font-bold text-gray-200 group-hover:text-white transition-colors">{notif.text}</p>
+                                            <p className="text-xs font-mono text-[var(--accent-gold)] mt-2 uppercase tracking-wider">{notif.time.toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}</p>
                                         </div>
                                     </div>
                                 </Link>

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { CheckCircle, ShoppingBag, ChevronRight, MessageCircle, X, ChevronLeft, Loader2 } from "lucide-react";
+import { CheckCircle, ShoppingBag, ChevronRight, MessageCircle, X, ChevronLeft, Loader2, ShieldCheck, Star } from "lucide-react";
 import { products, WHATSAPP_NUMBER } from "../constants";
 import CheckoutModal from "./CheckoutModal";
 import Footer from "../components/Footer";
@@ -42,13 +42,13 @@ const ProductDetails = () => {
   };
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 text-blue-600">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-primary)] text-[var(--accent-gold)]">
       <Loader2 className="w-10 h-10 animate-spin" />
     </div>
   );
 
   if (!product)
-    return <div className="text-center py-20 bg-gray-50 min-h-screen">Product Not Found</div>;
+    return <div className="text-center py-20 bg-[var(--bg-primary)] min-h-screen text-white text-2xl font-['Oswald'] uppercase">Product Not Found</div>;
 
   // WhatsApp Message Logic
   const whatsappMessage = encodeURIComponent(
@@ -56,40 +56,51 @@ const ProductDetails = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full py-8">
-
+    <div className="min-h-screen bg-[var(--bg-primary)] flex flex-col">
+      {/* Breadcrumb / Back Button Area */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-6">
         <button
           onClick={() => navigate("/")}
-          className="mb-6 flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors"
+          className="group flex items-center gap-2 text-gray-400 hover:text-[var(--accent-gold)] transition-colors text-sm uppercase tracking-widest font-bold"
         >
-          <ChevronRight className={`w-5 h-5 ${isArabic ? "" : "rotate-180"}`} /> {t("productDetails.backToProducts")}
+          <ChevronRight className={`w-4 h-4 group-hover:-translate-x-1 transition-transform ${isArabic ? "" : "rotate-180"}`} />
+          {t("productDetails.backToProducts")}
         </button>
+      </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-          <div className="grid md:grid-cols-2 gap-8 p-6 md:p-12">
-            {/* Image Gallery */}
-            <div className="space-y-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full pb-20">
+        <div className="bg-[var(--bg-secondary)] rounded-sm border border-[var(--border-color)] overflow-hidden shadow-2xl relative">
+
+          {/* Decorative Corner Accent */}
+          <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[var(--accent-gold)]/20 to-transparent pointer-events-none"></div>
+
+          <div className="grid md:grid-cols-2 gap-0">
+            {/* Image Gallery Side */}
+            <div className="p-8 md:p-12 bg-black/20 border-b md:border-b-0 md:border-r border-[var(--border-color)] h-full flex flex-col">
               <div
-                className="overflow-hidden rounded-xl bg-gray-50 cursor-pointer relative group aspect-square"
+                className="relative flex-grow overflow-hidden rounded-sm bg-[var(--bg-card)] cursor-zoom-in group aspect-square flex items-center justify-center border border-[var(--border-color)] shadow-inner"
                 onClick={() => setIsImageOpen(true)}
               >
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
                 <img
                   src={product.images && product.images[selectedImage]}
                   alt={isArabic ? product.nameAr : product.name}
-                  className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+                  className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110 relative z-10"
                 />
+                <div className="absolute bottom-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="bg-black/80 text-white text-xs px-2 py-1 rounded uppercase tracking-wider">Click to Zoom</span>
+                </div>
               </div>
 
               {product.images && product.images.length > 1 && (
-                <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+                <div className="flex gap-4 overflow-x-auto pt-6 pb-2 scrollbar-hide justify-center">
                   {product.images.map((img, idx) => (
                     <button
                       key={idx}
                       onClick={() => setSelectedImage(idx)}
-                      className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === idx
-                        ? "border-blue-600 ring-2 ring-blue-100"
-                        : "border-transparent hover:border-gray-300"
+                      className={`flex-shrink-0 w-20 h-20 rounded-sm overflow-hidden border-2 transition-all relative ${selectedImage === idx
+                        ? "border-[var(--accent-gold)] opacity-100"
+                        : "border-gray-800 opacity-60 hover:opacity-100 hover:border-gray-600"
                         }`}
                     >
                       <img
@@ -104,66 +115,67 @@ const ProductDetails = () => {
             </div>
 
             {/* Info Side */}
-            <div className="flex flex-col">
+            <div className="flex flex-col p-8 md:p-12 relative">
+              {/* Product Status Tags */}
+              <div className="flex items-center gap-3 mb-6">
+                <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-sm text-xs font-black uppercase tracking-widest border ${product.stock > 0 ? 'border-green-500/50 text-green-400 bg-green-500/10' : 'border-red-500/50 text-red-400 bg-red-500/10'}`}>
+                  {product.stock > 0 ? <CheckCircle className="w-3 h-3" /> : <X className="w-3 h-3" />}
+                  {product.stock > 0 ? t("productDetails.inStock") : t("productDetails.outOfStock")}
+                </span>
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-sm text-xs font-black uppercase tracking-widest border border-[var(--accent-gold)]/30 text-[var(--accent-gold)] bg-[var(--accent-gold)]/5">
+                  <ShieldCheck className="w-3 h-3" /> Premium Grade
+                </span>
+              </div>
+
               <div className="mb-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">
+                <span className="text-[var(--accent-gold)] text-xs font-bold uppercase tracking-[0.2em] mb-2 block">
                   {isArabic ? product.categoryAr : product.category}
                 </span>
-                <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
+                <h1 className="text-4xl md:text-5xl font-black text-white leading-none tracking-tight font-['Oswald'] uppercase">
                   {isArabic ? product.nameAr : product.name}
                 </h1>
               </div>
 
-              <div className="mb-8">
-                <p className="text-4xl font-black text-blue-600">
-                  {product.price.toLocaleString()} {t("productDetails.price")}
+              <div className="mb-8 flex items-end gap-4 border-b border-[var(--border-color)] pb-8">
+                <p className="text-4xl font-black text-[var(--accent-gold)] font-['Oswald']">
+                  {product.price.toLocaleString()} <span className="text-lg text-gray-400 font-sans font-normal">DZD</span>
                 </p>
                 {product.oldPrice && (
-                  <p className="text-lg text-gray-400 line-through mt-1">
+                  <p className="text-xl text-gray-600 line-through mb-1 font-['Oswald']">
                     {product.oldPrice.toLocaleString()} DZD
                   </p>
                 )}
               </div>
 
-              <div className="prose prose-blue text-gray-600 mb-8 max-w-none">
-                <p className="whitespace-pre-line leading-relaxed">
+              <div className="prose prose-invert text-gray-400 mb-8 max-w-none text-lg leading-relaxed font-light">
+                <p className="whitespace-pre-line">
                   {isArabic ? product.descriptionAr : product.description}
                 </p>
               </div>
 
-              <div className="mt-auto space-y-4">
-                <div className={`flex items-center gap-2 font-medium ${product.stock > 0 ? 'text-green-600' : 'text-red-500'}`}>
-                  <span className="relative flex h-3 w-3">
-                    {product.stock > 0 && (
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    )}
-                    <span className={`relative inline-flex rounded-full h-3 w-3 ${product.stock > 0 ? 'bg-green-500' : 'bg-red-500'}`}></span>
-                  </span>
-                  <span className="text-sm">
-                    {product.stock > 0 ? t("productDetails.inStock") : t("productDetails.outOfStock")}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 pt-4">
+              <div className="mt-auto space-y-4 pt-4">
+                <div className="grid grid-cols-1 gap-4">
                   <button
                     onClick={() => setIsModalOpen(true)}
                     disabled={product.stock <= 0}
-                    className={`w-full py-4 rounded-xl font-bold flex items-center justify-center gap-3 transition-all ${product.stock > 0
-                      ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-200 hover:-translate-y-1 active:scale-95'
-                      : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                      }`}
+                    className={`nav-btn btn-primary w-full py-5 text-base font-black uppercase tracking-widest flex items-center justify-center gap-3 ${product.stock <= 0 ? 'opacity-50 cursor-not-allowed grayscale' : ''}`}
                   >
-                    <ShoppingBag className="w-6 h-6" /> {t("productDetails.buyNow")}
+                    <ShoppingBag className="w-5 h-5" /> {t("productDetails.buyNow")}
                   </button>
 
                   <a
                     href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-green-500 text-white py-4 rounded-xl font-bold hover:bg-green-600 shadow-lg shadow-green-200 flex items-center justify-center gap-3 transition-all hover:-translate-y-1 active:scale-95"
+                    className="nav-btn btn-secondary w-full py-5 text-base font-black uppercase tracking-widest flex items-center justify-center gap-3 border-gray-700 hover:border-[var(--accent-gold)] text-gray-300 hover:text-[var(--accent-gold)]"
                   >
-                    <MessageCircle className="w-6 h-6" /> {t("productDetails.orderWhatsApp")}
+                    <MessageCircle className="w-5 h-5" /> {t("productDetails.orderWhatsApp")}
                   </a>
+                </div>
+
+                <div className="flex items-center justify-center gap-6 mt-6 text-gray-500 text-xs uppercase tracking-widest">
+                  <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[var(--accent-gold)]" /> Verified Quality</span>
+                  <span className="flex items-center gap-2"><Star className="w-4 h-4 text-[var(--accent-gold)]" /> 5-Star Rated</span>
                 </div>
               </div>
             </div>
@@ -180,36 +192,40 @@ const ProductDetails = () => {
       {/* Image Lightbox Modal */}
       {isImageOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/95 backdrop-blur-md p-4 animate-in fade-in duration-300"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 animate-in fade-in duration-300"
           onClick={() => setIsImageOpen(false)}
         >
           <button
-            className="absolute top-6 right-6 text-white hover:bg-white/10 rounded-full transition-colors p-3"
+            className="absolute top-6 right-6 text-white hover:text-[var(--accent-gold)] transition-colors p-2"
             onClick={(e) => { e.stopPropagation(); setIsImageOpen(false); }}
           >
-            <X className="w-8 h-8" />
+            <X className="w-10 h-10" />
           </button>
 
-          <div className="relative max-w-5xl w-full flex items-center justify-center" onClick={e => e.stopPropagation()}>
+          <div className="relative max-w-7xl w-full flex items-center justify-center h-full" onClick={e => e.stopPropagation()}>
             <button
-              className="absolute left-0 text-white hover:bg-white/10 rounded-full transition-colors p-4 z-10"
+              className="absolute left-4 text-white hover:text-[var(--accent-gold)] transition-all p-4 z-10 hover:bg-white/5 rounded-full"
               onClick={() => setSelectedImage((prev) => (prev === 0 ? product.images.length - 1 : prev - 1))}
             >
-              <ChevronLeft className="w-10 h-10" />
+              <ChevronLeft className="w-12 h-12" />
             </button>
 
             <img
               src={product.images[selectedImage]}
               alt="zoom"
-              className="max-h-[85vh] object-contain rounded-lg shadow-2xl animate-in zoom-in-95 duration-300"
+              className="max-h-[90vh] max-w-[90vw] object-contain drop-shadow-2xl animate-in zoom-in-95 duration-300"
             />
 
             <button
-              className="absolute right-0 text-white hover:bg-white/10 rounded-full transition-colors p-4 z-10"
+              className="absolute right-4 text-white hover:text-[var(--accent-gold)] transition-all p-4 z-10 hover:bg-white/5 rounded-full"
               onClick={() => setSelectedImage((prev) => (prev === product.images.length - 1 ? 0 : prev + 1))}
             >
-              <ChevronRight className="w-10 h-10" />
+              <ChevronRight className="w-12 h-12" />
             </button>
+
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/50 text-sm font-['Oswald'] tracking-widest">
+              IMAGE {selectedImage + 1} / {product.images.length}
+            </div>
           </div>
         </div>
       )}

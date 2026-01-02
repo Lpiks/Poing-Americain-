@@ -26,7 +26,8 @@ const generateInvoicePDF = (order) => {
         doc.on('end', () => resolve(Buffer.concat(buffers)));
 
         // Header
-        doc.fontSize(25).text('INVOICE', { align: 'center' });
+        doc.fontSize(25).font('Helvetica-Bold').text('POING AMERIQUE', { align: 'center' }); // BRAND CHANGE
+        doc.fontSize(15).text('INVOICE', { align: 'center' });
         doc.moveDown();
         doc.fontSize(10).text(`Order ID: #${order._id.toString().toUpperCase()}`, { align: 'right' });
         doc.text(`Date: ${new Date(order.createdAt).toLocaleDateString()}`, { align: 'right' });
@@ -76,18 +77,18 @@ const generateInvoicePDF = (order) => {
  */
 const sendNewOrderEmail = async (order) => {
     const mailOptions = {
-        from: `"Rahti Store" <${process.env.EMAIL_USER}>`,
+        from: `"Poing Store" <${process.env.EMAIL_USER}>`,
         to: process.env.EMAIL_USER,
-        subject: '🚀 New Order Received - Rahti Store',
+        subject: '🚀 New Order Received - Poing Amerique',
         html: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; border: 1px solid #eee; padding: 20px;">
-                <h2 style="color: #2563eb;">New Order #${order._id.toString().slice(-6).toUpperCase()}</h2>
+            <div style="font-family: Arial, sans-serif; max-width: 600px; border: 1px solid #333; padding: 20px; background-color: #000; color: #fff;">
+                <h2 style="color: #FFD700;">New Order #${order._id.toString().slice(-6).toUpperCase()}</h2>
                 <p><strong>Customer:</strong> ${order.customerName}</p>
                 <p><strong>Phone:</strong> ${order.phoneNumber}</p>
-                <p><strong>Total:</strong> <span style="font-size: 1.2em; font-weight: bold; color: #059669;">${order.totalAmount} DZD</span></p>
-                <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+                <p><strong>Total:</strong> <span style="font-size: 1.2em; font-weight: bold; color: #FFD700;">${order.totalAmount} DZD</span></p>
+                <hr style="border: none; border-top: 1px solid #333; margin: 20px 0;">
                 <p>Login to the admin dashboard to process this order.</p>
-                <a href="http://localhost:5173/admin/orders" style="display: inline-block; background: #2563eb; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">View Order</a>
+                <a href="http://localhost:5173/admin/orders" style="display: inline-block; background: #FFD700; color: #000; padding: 10px 20px; text-decoration: none; border-radius: 2px; font-weight: bold;">View Order</a>
             </div>
         `
     };
@@ -108,7 +109,7 @@ const sendOrderConfirmationPDF = async (order) => {
         const pdfBuffer = await generateSingleOrderPDF(order);
 
         const mailOptions = {
-            from: `"Rahti Store" <${process.env.EMAIL_USER}>`,
+            from: `"Poing Store" <${process.env.EMAIL_USER}>`,
             to: process.env.EMAIL_USER,
             subject: `✅ Order Accepted & Invoice - #${order._id.toString().slice(-6).toUpperCase()}`,
             text: `Bonjour,\n\nLa commande de ${order.customerName} a été acceptée. Vous trouverez ci-joint la facture PDF.\n\nTotal: ${order.totalAmount} DZD`,
@@ -150,29 +151,29 @@ const sendDailySummary = async () => {
         const totalRevenue = orders.reduce((sum, o) => sum + o.totalAmount, 0);
         const orderRows = orders.map(o => `
             <tr>
-                <td style="border: 1px solid #eee; padding: 8px;">#${o._id.toString().slice(-6).toUpperCase()}</td>
-                <td style="border: 1px solid #eee; padding: 8px;">${o.customerName}</td>
-                <td style="border: 1px solid #eee; padding: 8px;">${o.status}</td>
-                <td style="border: 1px solid #eee; padding: 8px; font-weight: bold;">${o.totalAmount} DZD</td>
+                <td style="border: 1px solid #333; padding: 8px;">#${o._id.toString().slice(-6).toUpperCase()}</td>
+                <td style="border: 1px solid #333; padding: 8px;">${o.customerName}</td>
+                <td style="border: 1px solid #333; padding: 8px;">${o.status}</td>
+                <td style="border: 1px solid #333; padding: 8px; font-weight: bold;">${o.totalAmount} DZD</td>
             </tr>
         `).join('');
 
         const mailOptions = {
-            from: `"Rahti Store" <${process.env.EMAIL_USER}>`,
+            from: `"Poing Store" <${process.env.EMAIL_USER}>`,
             to: process.env.EMAIL_USER,
             subject: `📊 Daily Sales Report - ${new Date().toLocaleDateString()}`,
             html: `
-                <div style="font-family: Arial, sans-serif; max-width: 600px;">
-                    <h2>Daily Sales Summary</h2>
+                <div style="font-family: Arial, sans-serif; max-width: 600px; background: #000; color: #fff; padding: 20px;">
+                    <h2 style="color: #FFD700;">Daily Sales Summary</h2>
                     <p>Total Orders Today: <strong>${orders.length}</strong></p>
-                    <p>Total Revenue: <strong style="color: #059669;">${totalRevenue} DZD</strong></p>
+                    <p>Total Revenue: <strong style="color: #FFD700;">${totalRevenue} DZD</strong></p>
                     <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
-                        <thead style="background: #f8fafc;">
+                        <thead style="background: #111;">
                             <tr>
-                                <th style="border: 1px solid #eee; padding: 8px; text-align: left;">ID</th>
-                                <th style="border: 1px solid #eee; padding: 8px; text-align: left;">Customer</th>
-                                <th style="border: 1px solid #eee; padding: 8px; text-align: left;">Status</th>
-                                <th style="border: 1px solid #eee; padding: 8px; text-align: left;">Total</th>
+                                <th style="border: 1px solid #333; padding: 8px; text-align: left; color: #FFD700;">ID</th>
+                                <th style="border: 1px solid #333; padding: 8px; text-align: left; color: #FFD700;">Customer</th>
+                                <th style="border: 1px solid #333; padding: 8px; text-align: left; color: #FFD700;">Status</th>
+                                <th style="border: 1px solid #333; padding: 8px; text-align: left; color: #FFD700;">Total</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -201,11 +202,11 @@ const generateDailyOrdersPDF = (orders, date) => {
         doc.on('end', () => resolve(Buffer.concat(buffers)));
 
         // Branded Header Background
-        doc.rect(0, 0, 600, 100).fill('#2563eb');
+        doc.rect(0, 0, 600, 100).fill('#000000'); // BLACK Header
 
         // Brand Title
-        doc.fillColor('#ffffff').fontSize(24).font('Helvetica-Bold').text('RAHTI STORE', 40, 35);
-        doc.fontSize(12).font('Helvetica').text('Daily Orders Manifest', 40, 65);
+        doc.fillColor('#FFD700').fontSize(24).font('Helvetica-Bold').text('POING AMERIQUE', 40, 35);
+        doc.fontSize(12).font('Helvetica').fillColor('#FFFFFF').text('Daily Orders Manifest', 40, 65);
 
         // Date Info
         doc.fillColor('#ffffff').fontSize(14).text(`Date: ${date}`, 450, 45, { align: 'right' });
@@ -215,12 +216,12 @@ const generateDailyOrdersPDF = (orders, date) => {
 
         // Summary Stats Card
         const statsY = 120;
-        doc.rect(40, statsY, 515, 60).lineWidth(1).stroke('#e5e7eb');
+        doc.rect(40, statsY, 515, 60).lineWidth(1).stroke('#FFD700');
         doc.fontSize(10).font('Helvetica-Bold').text('SUMMARY', 60, statsY + 15);
         doc.font('Helvetica').text(`Total Orders: ${orders.length}`, 60, statsY + 35);
 
         const totalRev = orders.reduce((sum, o) => sum + o.totalAmount, 0);
-        doc.fontSize(14).font('Helvetica-Bold').fillColor('#059669').text(`Total Revenue: ${totalRev} DZD`, 350, statsY + 25, { width: 203, align: 'right' });
+        doc.fontSize(14).font('Helvetica-Bold').fillColor('#000000').text(`Total Revenue: ${totalRev} DZD`, 350, statsY + 25, { width: 203, align: 'right' });
         doc.fillColor('#1f2937');
 
         doc.moveDown(4);
@@ -236,7 +237,7 @@ const generateDailyOrdersPDF = (orders, date) => {
 
             // Order Header Row
             doc.rect(40, currentY, 515, 25).fill('#f8fafc');
-            doc.fillColor('#2563eb').font('Helvetica-Bold').fontSize(11).text(`${index + 1}. ORDER #${order._id.toString().slice(-6).toUpperCase()}`, 50, currentY + 7);
+            doc.fillColor('#000000').font('Helvetica-Bold').fontSize(11).text(`${index + 1}. ORDER #${order._id.toString().slice(-6).toUpperCase()}`, 50, currentY + 7);
             doc.fillColor('#64748b').fontSize(9).text(`Time: ${new Date(order.createdAt).toLocaleTimeString()}`, 450, currentY + 8, { align: 'right' });
 
             currentY += 35;
@@ -264,7 +265,7 @@ const generateDailyOrdersPDF = (orders, date) => {
             // Subtotal line
             doc.moveTo(400, currentY).lineTo(555, currentY).stroke('#e5e7eb');
             currentY += 5;
-            doc.font('Helvetica-Bold').fontSize(11).fillColor('#2563eb').text(`Total: ${order.totalAmount} DZD`, 350, currentY, { align: 'right' });
+            doc.font('Helvetica-Bold').fontSize(11).fillColor('#000000').text(`Total: ${order.totalAmount} DZD`, 350, currentY, { align: 'right' });
 
             currentY += 30;
             doc.strokeColor('#f1f5f9').moveTo(40, currentY).lineTo(555, currentY).stroke();
@@ -293,12 +294,12 @@ const generateSingleOrderPDF = (order) => {
         doc.on('end', () => resolve(Buffer.concat(buffers)));
 
         // --- 1. Header & Brand ---
-        // Blue header background
-        doc.rect(0, 0, 600, 100).fill('#2563eb');
+        // Black header background
+        doc.rect(0, 0, 600, 100).fill('#000000');
 
         // Brand Title
-        doc.fillColor('#ffffff').fontSize(24).font('Helvetica-Bold').text('RAHTI STORE', 40, 35);
-        doc.fontSize(12).font('Helvetica').text('Order Confirmation', 40, 65);
+        doc.fillColor('#FFD700').fontSize(24).font('Helvetica-Bold').text('POING AMERIQUE', 40, 35);
+        doc.fontSize(12).font('Helvetica').fillColor('#FFFFFF').text('Order Confirmation', 40, 65);
 
         // Order ID & Date in Header
         doc.fillColor('#ffffff').fontSize(14).text(`#${order._id.toString().slice(-6).toUpperCase()}`, 450, 45, { align: 'right' });
@@ -328,7 +329,7 @@ const generateSingleOrderPDF = (order) => {
         let currentY = 250;
 
         // Table Header
-        doc.font('Helvetica-Bold').fontSize(10).fillColor('#4b5563');
+        doc.font('Helvetica-Bold').fontSize(10).fillColor('#000000');
         doc.text('ITEM DESCRIPTION', 50, currentY);
         doc.text('QTY', 350, currentY, { width: 50, align: 'right' });
         doc.text('PRICE', 410, currentY, { width: 70, align: 'right' });
@@ -336,7 +337,7 @@ const generateSingleOrderPDF = (order) => {
 
         // Header Line
         currentY += 15;
-        doc.moveTo(40, currentY).lineTo(555, currentY).stroke('#cbd5e1');
+        doc.moveTo(40, currentY).lineTo(555, currentY).stroke('#FFD700');
         currentY += 15;
 
         // Table Rows
@@ -367,12 +368,12 @@ const generateSingleOrderPDF = (order) => {
 
         // --- 4. Grand Total Section ---
         const totalBoxY = currentY;
-        doc.rect(350, totalBoxY, 205, 40).fill('#f1f5f9');
-        doc.fillColor('#1f2937').fontSize(12).font('Helvetica-Bold').text('GRAND TOTAL', 365, totalBoxY + 13);
-        doc.fillColor('#2563eb').fontSize(14).text(`${order.totalAmount} DZD`, 365, totalBoxY + 12, { align: 'right', width: 175 });
+        doc.rect(350, totalBoxY, 205, 40).fill('#000000');
+        doc.fillColor('#FFFFFF').fontSize(12).font('Helvetica-Bold').text('GRAND TOTAL', 365, totalBoxY + 13);
+        doc.fillColor('#FFD700').fontSize(14).text(`${order.totalAmount} DZD`, 365, totalBoxY + 12, { align: 'right', width: 175 });
 
         // --- 5. Footer ---
-        doc.fontSize(10).fillColor('#94a3b8').text('Thank you for shopping with Rahti Store!', 40, totalBoxY + 60, { align: 'center', width: 515 });
+        doc.fontSize(10).fillColor('#94a3b8').text('Thank you for shopping with Poing Amerique!', 40, totalBoxY + 60, { align: 'center', width: 515 });
 
         doc.end();
     });
@@ -401,10 +402,10 @@ const generateRevenueReportPDF = (breakdown, periodValue, periodType, totalReven
         doc.on('end', () => resolve(Buffer.concat(buffers)));
 
         // --- 1. Header & Brand ---
-        doc.rect(0, 0, 600, 100).fill('#2563eb');
+        doc.rect(0, 0, 600, 100).fill('#000000');
 
-        doc.fillColor('#ffffff').fontSize(24).font('Helvetica-Bold').text('RAHTI STORE', 40, 35);
-        doc.fontSize(12).font('Helvetica').text('Revenue Analytics Report', 40, 65);
+        doc.fillColor('#FFD700').fontSize(24).font('Helvetica-Bold').text('POING AMERIQUE', 40, 35);
+        doc.fontSize(12).font('Helvetica').fillColor('#FFFFFF').text('Revenue Analytics Report', 40, 65);
 
         // Period Info - Use full width alignment to prevent overlapping
         doc.fillColor('#ffffff').fontSize(14);
@@ -418,14 +419,14 @@ const generateRevenueReportPDF = (breakdown, periodValue, periodType, totalReven
 
         // --- 2. Summary Card ---
         const statsY = 130;
-        doc.rect(40, statsY, 515, 60).lineWidth(1).stroke('#e5e7eb');
+        doc.rect(40, statsY, 515, 60).lineWidth(1).stroke('#FFD700');
         doc.fontSize(10).font('Helvetica-Bold').text('PERFORMANCE SUMMARY', 60, statsY + 15);
 
         const totalItems = breakdown.reduce((acc, item) => acc + item.quantity, 0);
         doc.font('Helvetica').text(`Total Items Sold: ${totalItems}`, 60, statsY + 35);
 
         // Safe formatted currency
-        doc.fontSize(14).font('Helvetica-Bold').fillColor('#059669').text(`Total Revenue: ${formatCurrency(totalRevenue)} DZD`, 350, statsY + 25, { width: 190, align: 'right' });
+        doc.fontSize(14).font('Helvetica-Bold').fillColor('#000000').text(`Total Revenue: ${formatCurrency(totalRevenue)} DZD`, 350, statsY + 25, { width: 190, align: 'right' });
         doc.fillColor('#1f2937');
 
         doc.moveDown(4);
@@ -434,7 +435,7 @@ const generateRevenueReportPDF = (breakdown, periodValue, periodType, totalReven
         let currentY = 230;
 
         // Table Header
-        doc.font('Helvetica-Bold').fontSize(10).fillColor('#4b5563');
+        doc.font('Helvetica-Bold').fontSize(10).fillColor('#000000');
         doc.text('#', 40, currentY, { width: 30 });
         // Shift Product Name to the right to avoid cutoff (80 -> 100)
         doc.text('PRODUCT NAME', 100, currentY);
@@ -442,7 +443,7 @@ const generateRevenueReportPDF = (breakdown, periodValue, periodType, totalReven
         doc.text('REVENUE', 430, currentY, { width: 120, align: 'right' });
 
         currentY += 15;
-        doc.moveTo(40, currentY).lineTo(555, currentY).stroke('#cbd5e1');
+        doc.moveTo(40, currentY).lineTo(555, currentY).stroke('#FFD700');
         currentY += 15;
 
         // Table Rows

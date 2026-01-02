@@ -1,50 +1,66 @@
-import React from "react";
-import heroCover from "../assets/heroCover.webp";
-import { ShoppingBag } from "lucide-react";
+import React, { useState } from "react";
+import { ShoppingBag, ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const Hero = () => {
   const { t } = useTranslation();
+  const [isHovered, setIsHovered] = useState(false);
 
   const scrollToProducts = () => {
     document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div className="relative min-h-[600px] flex items-center justify-center text-white overflow-hidden">
+    <div className="relative min-h-[85vh] flex items-center justify-center text-white overflow-hidden bg-[#050505]">
 
-      {/* 1. BACKGROUND IMAGE */}
-      <div className="absolute inset-0">
-        <img
-          // 👇 OPTION 1: The "General Shopping" Vibe (Best for General Store)
-          src={heroCover}
-          alt="Online Shopping"
-          fetchpriority="high"
-          loading="eager"
-          width="1920"
-          height="1080"
-          className="w-full h-full object-cover"
-        />
+      {/* Background with Gradient/texture */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-[var(--bg-primary)] z-10"></div>
 
-        {/* 2. DARK OVERLAY */}
-        {/* Kept dark so white text is easy to read */}
-        <div className="absolute inset-0 bg-black/60"></div>
+      {/* Abstract dark shapes/effects in background */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--accent-gold)] rounded-full blur-[150px] mix-blend-overlay"></div>
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gray-800 rounded-full blur-[120px] mix-blend-screen"></div>
       </div>
 
-      {/* 3. CONTENT */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
-          {t('hero.title')} <span className="text-blue-400"> {t('hero.title_highlight')}</span>
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}>
+
+        <div className="mb-4 inline-block">
+          <span className="px-4 py-1 border border-[var(--accent-gold)] text-[var(--accent-gold)] text-xs font-bold tracking-[0.3em] uppercase rounded-sm">
+            Premium Self Defense
+          </span>
+        </div>
+
+        <h1 className="text-6xl md:text-8xl font-black mb-6 tracking-tighter uppercase font-['Oswald'] drop-shadow-2xl">
+          Poing <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-gold)] to-yellow-600">Amerique</span>
         </h1>
-        <p className="text-xl md:text-2xl mb-8 text-gray-200 max-w-2xl mx-auto">
-          {t('hero.subtitle')}
+
+        <p className="text-xl md:text-2xl mb-10 text-gray-400 max-w-2xl mx-auto font-light tracking-wide leading-relaxed">
+          Top-tier craftsmanship. Uncompromising quality. <br />
+          <span className="text-white font-medium">Define your strength.</span>
         </p>
-        <button
-          onClick={scrollToProducts}
-          className="inline-flex items-center gap-2 px-8 py-4 bg-white text-gray-900 font-bold rounded-full hover:bg-gray-100 transition-all transform hover:scale-105 opacity-90 cursor-pointer"
-        >
-          <ShoppingBag className="w-5 h-5" /> {t('hero.cta')}
-        </button>
+
+        <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+          <button
+            onClick={scrollToProducts}
+            className="btn-primary flex items-center gap-3 text-lg"
+          >
+            <ShoppingBag className="w-5 h-5" /> {t('hero.cta', 'SHOP NOW')}
+          </button>
+
+          <button
+            className="btn-secondary text-lg"
+            onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            Learn More
+          </button>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce text-gray-500">
+        <ChevronDown className="w-8 h-8 opacity-70" />
       </div>
     </div>
   );

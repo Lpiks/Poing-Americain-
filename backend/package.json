@@ -1,7 +1,7 @@
 {
-  "name": "rahti-store-backend",
+  "name": "poing-amerique-backend",
   "version": "1.0.0",
-  "description": "Backend API for Rahti Store",
+  "description": "Backend API for Poing Amerique Store",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -14,7 +14,7 @@
     "mongoose",
     "ecommerce"
   ],
-  "author": "Rahti Store Team",
+  "author": "Poing Amerique Team",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",

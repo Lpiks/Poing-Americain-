@@ -15,7 +15,7 @@ app.use(express.json());
 app.use(helmet());
 
 // Database Connection
-const dbUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/rahti-store';
+const dbUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/poing-store';
 console.log(`DB: Initializing connection... Target: ${dbUri.startsWith('mongodb+srv') ? 'Atlas Cluster' : 'Local MongoDB'}`);
 
 mongoose.connect(dbUri)
@@ -37,7 +37,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 
 app.get('/', (req, res) => {
-    res.send('Rahti Store API is running');
+    res.send('Poing Amerique API is running');
 });
 
 // Daily Summary Scheduler (Runs at 00:00 every day)

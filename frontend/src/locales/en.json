@@ -27,7 +27,7 @@
     },
     "about": {
         "title": "Why Shop at",
-        "title_highlight": "Rahti?",
+        "title_highlight": "Poing Amerique?",
         "subtitle": "We bring you the best quality Products with a service you can trust.",
         "features": {
             "delivery": {
@@ -45,7 +45,7 @@
         }
     },
     "footer": {
-        "copyright": "© {{year}} Rahti. All rights reserved. Made in Algeria."
+        "copyright": "© {{year}} Poing Amerique. All rights reserved. Made in Algeria."
     },
     "checkout": {
         "title": "Complete Your Order",
