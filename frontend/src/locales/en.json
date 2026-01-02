@@ -17,6 +17,8 @@
     "productDetails": {
         "backToProducts": "Back to Products",
         "inStock": "In Stock",
+        "outOfStock": "Out of Stock",
+        "lowStock": "Low Stock",
         "available": "available",
         "buyNow": "Buy Now",
         "orderWhatsApp": "Order or Ask via WhatsApp",

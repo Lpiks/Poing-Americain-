@@ -9,8 +9,7 @@ const ProductCard = ({ product }) => {
 
   return (
     <Link
-      to={`/product/${product.id}`}
-      // 2. CONTAINER STYLES: Added transform, hover:-translate-y-2, and hover:shadow-2xl
+      to={`/product/${product._id || product.id}`}
       className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer 
                  transform transition-all duration-300 ease-in-out 
                  hover:-translate-y-2 hover:shadow-2xl group border border-transparent hover:border-blue-50 block"
@@ -18,21 +17,26 @@ const ProductCard = ({ product }) => {
       {/* 3. IMAGE WRAPPER: Added 'overflow-hidden' so the zoom doesn't spill out */}
       <div className="relative overflow-hidden aspect-[4/5] w-full">
         <img
-          src={product.images[0]}
+          src={product.images && product.images.length > 0
+            ? (product.images[0].startsWith('http') ? product.images[0] : (product.images[0].startsWith('/') ? product.images[0] : `/${product.images[0]}`))
+            : 'https://via.placeholder.com/400x500?text=No+Image'}
           alt={isArabic ? product.nameAr : product.name}
           width="400"
           height="500"
           loading="lazy"
-          // 4. IMAGE STYLES: Added scale-110 on group-hover for the slow zoom effect
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
 
-        {/* Low Stock Badge (Kept from your original) */}
-        {product.stock < 5 && (
-          <div className="absolute top-3 right-3 bg-red-500 text-white text-xs px-2 py-1 rounded shadow-sm z-10">
-            Low Stock
+        {/* Stock Badge */}
+        {product.stock <= 0 ? (
+          <div className="absolute top-3 right-3 bg-red-600 text-white text-[10px] uppercase font-black px-2 py-1 rounded shadow-sm z-10 tracking-wider">
+            {t("productDetails.outOfStock")}
           </div>
-        )}
+        ) : product.stock < 5 ? (
+          <div className="absolute top-3 right-3 bg-orange-500 text-white text-[10px] uppercase font-black px-2 py-1 rounded shadow-sm z-10 tracking-wider">
+            {t("productDetails.lowStock")}
+          </div>
+        ) : null}
       </div>
 
       <div className="p-4">

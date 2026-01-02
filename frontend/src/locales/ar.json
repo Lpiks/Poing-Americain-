@@ -17,6 +17,8 @@
     "productDetails": {
         "backToProducts": "العودة للمنتجات",
         "inStock": "متوفر",
+        "outOfStock": "غير متوفر",
+        "lowStock": "كمية محدودة",
         "available": "متبقية",
         "buyNow": "شراء الآن",
         "orderWhatsApp": "اطلب أو استفسر عبر واتساب",

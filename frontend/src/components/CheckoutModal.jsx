@@ -5,6 +5,7 @@ import { Wilayas } from "../constants/wilayas";
 import { WILAYA_NAMES_AR } from "../constants/wilaya_labels";
 import { COMMUNE_NAMES_AR } from "../constants/commune_labels";
 import { useTranslation } from "react-i18next";
+import toast from "react-hot-toast";
 
 const CheckoutModal = ({ isOpen, onClose, product }) => {
   const { t, i18n } = useTranslation();
@@ -84,6 +85,7 @@ const CheckoutModal = ({ isOpen, onClose, product }) => {
 
     try {
       const selectedWilayaName = selectedWilayaData ? selectedWilayaData.wilayaName : "";
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
       const payload = {
         date: new Date().toLocaleString(),
@@ -91,21 +93,33 @@ const CheckoutModal = ({ isOpen, onClose, product }) => {
         totalPrice: totalPrice + " DZD",
         customerName: formData.fullName,
         phone: formData.phone,
-        // Send readable names. You could send "01 - Adrar" if you prefer.
         wilaya: `${formData.wilayaCode} - ${selectedWilayaName}`,
         commune: formData.commune,
         address: formData.address,
         quantity: formData.quantity,
       };
 
-      console.log("Sending payload:", payload);
-
-      await fetch(GOOGLE_SCRIPT_URL, {
+      // Send to Local Backend for Admin Panel
+      const res = await fetch(`${API_URL}/orders`, {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          customerName: formData.fullName,
+          phoneNumber: formData.phone,
+          address: formData.address,
+          wilaya: `${formData.wilayaCode} - ${selectedWilayaName}`,
+          commune: formData.commune,
+          cartItems: [{
+            productId: product._id || product.id,
+            name: product.name,
+            quantity: formData.quantity,
+            price: product.price
+          }],
+          totalAmount: parseFloat(totalPrice)
+        }),
       });
+
+      if (!res.ok) throw new Error("Backend submission failed");
 
       setIsSuccess(true);
       setFormData({
@@ -125,7 +139,7 @@ const CheckoutModal = ({ isOpen, onClose, product }) => {
 
     } catch (error) {
       console.error("Error submitting order:", error);
-      alert("Failed to submit order.");
+      toast.error(i18n.language === "ar" ? "خطأ في الطلب. يرجى المحاولة مرة أخرى." : "Error submitting order. Please try again.");
       setIsSubmitting(false);
     }
   };
